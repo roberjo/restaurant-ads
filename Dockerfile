@@ -7,6 +7,9 @@ ENV NODE_ENV=production \
     DATA_DIR=/data \
     PORT=8787
 
+# Pick up OS security fixes released since the base image was built.
+RUN apk upgrade --no-cache
+
 # The app runs on `node` alone. Remove the bundled package managers: they're unused at runtime and
 # are the main source of image CVEs.
 RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
